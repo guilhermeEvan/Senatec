@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LimpMaster - Equipamentos para Limpeza Profissional</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">LIMP</div>
+                    <span class="logo-text">Master</span>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="#home">Início</a>
+                    <a href="#equipamentos">Equipamentos</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#contato">Contato</a>
+                </nav>
+                
+                <button class="btn-primary" onclick="openWhatsApp()">
+                    📞 Orçamento
+                </button>
+                
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMobileMenu()">Início</a>
+        <a href="#equipamentos" onclick="closeMobileMenu()">Equipamentos</a>
+        <a href="#servicos" onclick="closeMobileMenu()">Serviços</a>
+        <a href="#sobre" onclick="closeMobileMenu()">Sobre</a>
+        <a href="#contato" onclick="closeMobileMenu()">Contato</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Soluções Completas em <span class="highlight">Limpeza Profissional</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Manutenção, locação e venda de equipamentos de alta performance para sua empresa
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large" onclick="scrollToEquipamentos()">
+                        Conheça nossos equipamentos →
+                    </button>
+                    <button class="btn-secondary btn-large" onclick="openContact()">
+                        Fale com especialista
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipamentos Section -->
+    <section class="equipamentos" id="equipamentos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossos Equipamentos</h2>
+                <p class="section-subtitle">
+                    Oferecemos as melhores marcas e equipamentos para todos os tipos de piso e necessidade
+                </p>
+            </div>
+
+            <div class="equipamentos-tabs">
+                <button class="tab-btn active" onclick="filterEquipamentos('todos')">Todos</button>
+                <button class="tab-btn" onclick="filterEquipamentos('enceradeiras')">Enceradeiras</button>
+                <button class="tab-btn" onclick="filterEquipamentos('lavadoras')">Lavadoras</button>
+                <button class="tab-btn" onclick="filterEquipamentos('polidoras')">Polidoras</button>
+                <button class="tab-btn" onclick="filterEquipamentos('jateadoras')">Jateadoras</button>
+            </div>
+
+            <div class="equipamentos-grid" id="equipamentosGrid"></div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section class="servicos" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossos Serviços</h2>
+                <p class="section-subtitle">Soluções completas para sua empresa</p>
+            </div>
+
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <div class="servico-icon">🔧</div>
+                    <h3>Manutenção Especializada</h3>
+                    <p>Técnicos certificados para reparo e manutenção preventiva</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">📅</div>
+                    <h3>Locação Flexível</h3>
+                    <p>Contratos diários, semanais ou mensais com condições especiais</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">🛒</div>
+                    <h3>Venda com Garantia</h3>
+                    <p>Equipamentos novos e seminovos com garantia estendida</p>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-icon">🚚</div>
+                    <h3>Entrega e Suporte</h3>
+                    <p>Entregamos em todo Brasil com suporte técnico 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios Section -->
+    <section class="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-white">Por que escolher a LimpMaster?</h2>
+                <p class="section-subtitle text-white">Qualidade e confiança que sua empresa merece</p>
+            </div>
+
+            <div class="beneficios-grid">
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">🏆</div>
+                    <span>Mais de 15 anos de experiência</span>
+                </div>
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">⭐</div>
+                    <span>Equipamentos de última geração</span>
+                </div>
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">📞</div>
+                    <span>Atendimento personalizado</span>
+                </div>
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">💰</div>
+                    <span>Melhor custo-benefício do mercado</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section -->
+    <section class="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O que nossos clientes dizem</h2>
+                <p class="section-subtitle">Mais de 500 empresas confiam no nosso trabalho</p>
+            </div>
+
+            <div class="depoimentos-grid" id="depoimentosGrid"></div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Pronto para revolucionar a limpeza da sua empresa?</h2>
+                <p class="cta-subtitle">Entre em contato e solicite um orçamento sem compromisso</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary btn-large" onclick="window.location.href='tel:+5511999999999'">
+                        📞 (11) 99999-9999
+                    </button>
+                    <button class="btn-secondary btn-large" onclick="window.location.href='mailto:contato@limpmaster.com.br'">
+                        ✉️ contato@limpmaster.com.br
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">LIMP</div>
+                        <span class="logo-text">Master</span>
+                    </div>
+                    <p class="footer-description">
+                        Soluções completas em equipamentos de limpeza profissional desde 2010.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#equipamentos">Equipamentos</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>📞 (11) 99999-9999</li>
+                        <li>✉️ contato@limpmaster.com.br</li>
+                        <li>📍 São Paulo, SP</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 LimpMaster. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Contato -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>Fale conosco</h2>
+            <form id="contactForm">
+                <input type="text" placeholder="Seu nome" required>
+                <input type="email" placeholder="Seu e-mail" required>
+                <input type="tel" placeholder="Seu telefone">
+                <select required>
+                    <option value="">Selecione o assunto</option>
+                    <option>Comprar equipamento</option>
+                    <option>Alugar equipamento</option>
+                    <option>Manutenção</option>
+                    <option>Orçamento</option>
+                </select>
+                <textarea rows="4" placeholder="Sua mensagem"></textarea>
+                <button type="submit" class="btn-primary">Enviar mensagem</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>__
